@@ -1,0 +1,15 @@
+requests
+discord.py
+beautifulsoup4
+jishaku
+pytesseract
+pillow
+opencv-python
+aiohttp
+numpy
+pymongo
+aiohttp
+datetime
+pydantic_settings
+gspread
+google-auth
