@@ -18,6 +18,12 @@ from utils.logger import Logger
 from sekaiInformer.settings import settings
 #import pyNacl
 
+import threading
+from flask import Flask
+from werkzeug.serving import make_server
+
+
+
 IDS = [574795956818673674,523593147004223488]  # Replace with your Discord ID
 
 def owner_check(interaction: discord.Interaction) -> bool:
@@ -30,7 +36,7 @@ def owner_check(interaction: discord.Interaction) -> bool:
 
 # Set up bot
 intents = discord.Intents.all()
-#1349756331761860639  # Allow message reading
+
 activity = discord.Activity(type=discord.ActivityType.listening, name="discord.gg/wonderhoy")
 
 class Bot(commands.Bot):
@@ -120,7 +126,27 @@ async def ev2(ctx, *, arg):
     await cog.jsk_python(ctx, argument=res)
 
 
-token=settings.CLIENT_TOKEN    
+# Render HTTP health-check server
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "SekaiInformer is running!"
+
+@app.route("/health")
+def health():
+    return {"status": "online"}, 200
+
+
+def run_web_server():
+    port = int(os.environ.get("PORT", 10000))
+    server = make_server("0.0.0.0", port, app)
+    server.serve_forever()
+
+
+# Start HTTP server in a separate thread
+threading.Thread(target=run_web_server, daemon=True).start()
+
+# Start Discord bot
+token = settings.CLIENT_TOKEN
 client.run(token)
-
-

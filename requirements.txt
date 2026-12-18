@@ -4,12 +4,11 @@ beautifulsoup4
 jishaku
 pytesseract
 pillow
-opencv-python
+opencv-python-headless
 aiohttp
 numpy
 pymongo
-aiohttp
-datetime
-pydantic_settings
+pydantic-settings
 gspread
 google-auth
+Flask
